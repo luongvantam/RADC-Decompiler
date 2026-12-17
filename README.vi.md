@@ -113,7 +113,7 @@ sh build_wasm.sh
   run.bat
   ```
 
-Chọn model (ví dụ `580vnx`) và nhập tên file cần decompile. Kết quả sẽ tự động lưu vào thư mục `asm_ropchain/`.
+Menu hiển thị model đang dùng (`580vnx` là mặc định). Nhập `m` để xem và đổi model; lựa chọn sẽ được ghi lại cho các lần chạy sau. Sau đó nhập tên file cần decompile. Kết quả sẽ tự động lưu vào thư mục `asm_ropchain/`.
 
 ---
 

@@ -10,6 +10,17 @@ BOLD='\033[1m'
 mkdir -p hex_ropchain
 mkdir -p asm_ropchain
 
+DEFAULT_MODEL="580vnx"
+MODEL_FILE=".radc_model"
+model_name="$DEFAULT_MODEL"
+
+if [ -f "$MODEL_FILE" ]; then
+    saved_model=$(cat "$MODEL_FILE")
+    if [ -n "$saved_model" ] && [ -f "$saved_model/config.json" ]; then
+        model_name="$saved_model"
+    fi
+fi
+
 # Check if radc executable exists
 if [ ! -f "radc" ]; then
     printf "${YELLOW}Executable 'radc' not found. Trying to build...${NC}\n"
@@ -25,7 +36,8 @@ while true; do
     printf "${BLUE}╔════════════════════════════════════════╗${NC}\n" 
     printf "${BLUE}║      ${BOLD}radc - ROP Asm Decompiler         ${BLUE}║${NC}\n"
     printf "${BLUE}╚════════════════════════════════════════╝${NC}\n"
-    printf "${YELLOW}Tip: Enter 'q' or 'exit' to quit.${NC}\n\n"
+    printf "${YELLOW}Tip: Enter 'm' to change model, or 'q'/'exit' to quit.${NC}\n"
+    printf "${GREEN}Current model: ${BOLD}%s${NC}\n\n" "$model_name"
 
     printf "Enter filename to decompile (e.g. test.txt): "
     read filename
@@ -33,6 +45,32 @@ while true; do
     if [ -z "$filename" ] || [ "$filename" = "q" ] || [ "$filename" = "exit" ]; then
         printf "\n${GREEN}[*] Exiting program. Goodbye!${NC}\n"
         break
+    fi
+
+    if [ "$filename" = "m" ] || [ "$filename" = "model" ]; then
+        printf "\nAvailable models:\n"
+        for model_dir in */; do
+            model_dir="${model_dir%/}"
+            if [ -f "$model_dir/config.json" ]; then
+                if [ "$model_dir" = "$model_name" ]; then
+                    printf "  ${GREEN}%s${NC} (current)\n" "$model_dir"
+                else
+                    printf "  %s\n" "$model_dir"
+                fi
+            fi
+        done
+        printf "\nEnter model name: "
+        read selected_model
+        if [ -n "$selected_model" ] && [ -f "$selected_model/config.json" ]; then
+            model_name="$selected_model"
+            printf "%s\n" "$model_name" > "$MODEL_FILE"
+            printf "${GREEN}[+] Model changed to: ${BOLD}%s${NC}\n" "$model_name"
+        else
+            printf "${RED}[Error] Model not found: '%s'${NC}\n" "$selected_model"
+        fi
+        printf "\nPress Enter to continue...\n"
+        read dummy
+        continue
     fi
 
     # Output filename = input basename (no extension) + .asm
@@ -53,7 +91,6 @@ while true; do
     fi
     
     output_path="asm_ropchain/$out_filename"
-    model_name="991cnx_vf"
 
     printf "\n${BLUE}[*] Processing and decompiling '${input_path}'...${NC}\n"
     

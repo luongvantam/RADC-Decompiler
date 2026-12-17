@@ -41,6 +41,7 @@ __pycache__/
 .idea/
 .gemini/
 .claude/
+.radc_model
 *.swp
 *.swo
 *~

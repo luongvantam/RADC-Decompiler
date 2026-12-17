@@ -113,7 +113,7 @@ Place your raw hex payload files inside `hex_ropchain/` (or current directory), 
   run.bat
   ```
 
-Follow the on-screen prompt to choose your model (e.g. `580vnx`) and input file. The decompiled output will be saved to `asm_ropchain/`.
+The menu shows the current model (`580vnx` by default). Enter `m` to list available models and change the selection; the choice is saved for later runs. Then enter the input file name. The decompiled output will be saved to `asm_ropchain/`.
 
 ---
 
